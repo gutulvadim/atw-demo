@@ -27,6 +27,15 @@ module.exports = {
     cart.applyDiscountCode(c, 'WELCOME10');
     assert.strictEqual(cart.total(c), 45);
   },
+  'calculates the subtotal in whole cents'() {
+    const c = cart.addItem(cart.createCart(), { sku: 'pen', name: 'Pen', price: 0.1, quantity: 3 });
+    assert.strictEqual(cart.subtotal(c), 0.3);
+  },
+  'calculates the discounted total in whole cents'() {
+    const c = cart.addItem(cart.createCart(), { sku: 'pen', name: 'Pen', price: 0.1, quantity: 3 });
+    cart.applyDiscountCode(c, 'WELCOME10');
+    assert.strictEqual(cart.total(c), 0.27);
+  },
   'rejects an unknown discount code'() {
     assert.throws(() => cart.applyDiscountCode(cart.createCart(), 'NOPE'));
   },

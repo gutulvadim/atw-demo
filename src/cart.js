@@ -25,8 +25,16 @@ function removeItem(cart, sku) {
   return cart;
 }
 
+function toCents(amount) {
+  return Math.round(amount * 100);
+}
+
+function subtotalCents(cart) {
+  return cart.items.reduce((sum, item) => sum + toCents(item.price) * item.quantity, 0);
+}
+
 function subtotal(cart) {
-  return cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  return subtotalCents(cart) / 100;
 }
 
 function applyDiscountCode(cart, code) {
@@ -37,7 +45,8 @@ function applyDiscountCode(cart, code) {
 
 function total(cart) {
   const rate = cart.discountCode ? DISCOUNT_CODES[cart.discountCode] : 0;
-  return subtotal(cart) * (1 - rate);
+  const cents = subtotalCents(cart);
+  return (cents - Math.round(cents * rate)) / 100;
 }
 
 function formatPrice(amount) {
